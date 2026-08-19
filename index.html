@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>設備PROシリーズ</title>
+<meta name="description" content="設備工事の現場作業を、分かりやすく効率化する計算ツールです。">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    /* --blue / --rain-blue はボタン背景(常に白文字)用。コントラスト比を保つため
+       ライト/ダークどちらのテーマでも同じ値を使う（テーマ側では上書きしない）。 */
+    --blue:#2563eb; --blue-bg:#eef4ff;
+    --rain-blue:#0369a1; --rain-bg:#eef9ff;
+    /* --accent-text はバッジ・キャッチコピーなど「背景の上に乗る文字色」用。
+       背景色に応じてテーマごとに再定義する。 */
+    --accent-text:#1d4ed8;
+    --ink:#0f172a; --muted:#5b6472; --line:#dbe3ef;
+    --bg:#f2f5fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit;}
+  main{max-width:920px;margin:0 auto;padding:28px 18px 40px;}
+
+  header.hero{text-align:center;padding:8px 4px 30px;}
+  .badge{
+    display:inline-block;background:var(--blue-bg);color:var(--accent-text);
+    font-weight:700;font-size:13px;letter-spacing:.04em;
+    padding:6px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  h1{
+    font-size:clamp(26px,6vw,38px);
+    margin:0 0 10px;font-weight:800;letter-spacing:.01em;color:var(--ink);
+  }
+  .catch{
+    font-size:clamp(17px,4vw,21px);font-weight:700;color:var(--accent-text);margin:0 0 12px;
+  }
+  .lead{
+    font-size:16px;color:var(--muted);margin:0 auto;max-width:34em;
+  }
+
+  .apps{
+    display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px;
+  }
+  @media (min-width:680px){
+    .apps{grid-template-columns:1fr 1fr;}
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:26px 22px 24px;
+    box-shadow:0 2px 10px rgba(15,23,42,.05);
+    display:flex;flex-direction:column;
+  }
+  .card .icon{
+    width:56px;height:56px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;margin-bottom:16px;
+    background:var(--blue-bg);
+  }
+  .card.rain .icon{background:var(--rain-bg);}
+  .card h2{
+    font-size:21px;margin:0 0 10px;font-weight:800;color:var(--ink);
+  }
+  .card p.desc{
+    font-size:15.5px;color:var(--muted);margin:0 0 22px;flex:1;
+  }
+  .btn{
+    display:block;width:100%;text-align:center;text-decoration:none;
+    background:var(--blue);color:#fff;font-weight:700;font-size:17px;
+    padding:16px 18px;border-radius:14px;
+    transition:background .15s ease, transform .1s ease;
+    box-shadow:0 3px 0 #1d4ed8;
+  }
+  .card.rain .btn{background:var(--rain-blue);box-shadow:0 3px 0 #075985;}
+  .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1d4ed8;}
+  .card.rain .btn:active{box-shadow:0 1px 0 #075985;}
+  .btn .arrow{margin-left:6px;}
+
+  .comingsoon{
+    background:var(--card);border:1px dashed var(--line);border-radius:20px;
+    padding:22px;margin-top:18px;text-align:center;color:var(--muted);font-size:14.5px;
+  }
+
+  footer{
+    text-align:center;margin-top:44px;padding-top:20px;
+    border-top:1px solid var(--line);color:var(--muted);font-size:13px;
+  }
+  footer .name{font-weight:700;color:var(--ink);font-size:14px;margin-bottom:4px;}
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      /* --blue / --rain-blue(ボタン背景)はライトと同じ値のまま(白文字とのコントラストを維持)。
+         --accent-text と --blue-bg だけ、暗い背景でも読みやすい配色に差し替える。 */
+      --blue-bg:#152238; --accent-text:#60a5fa;
+      --ink:#eef2f8; --muted:#a6b0c0; --line:#26324a;
+      --bg:#0b1220; --card:#121a2b;
+      --rain-bg:#0d2233;
+    }
+    .card{box-shadow:0 2px 14px rgba(0,0,0,.35);}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <span class="badge">設備PROシリーズ</span>
+    <h1>設備PROシリーズ</h1>
+    <p class="catch">現場の計算を、早く・正確に。</p>
+    <p class="lead">設備工事の現場作業を、分かりやすく効率化する計算ツールです。</p>
+  </header>
+
+  <section class="apps">
+
+    <article class="card">
+      <div class="icon" aria-hidden="true">📐</div>
+      <h2>配管勾配計算 Pro</h2>
+      <p class="desc">汚水・雨水配管の勾配、レベル測定、始点・終点高さ、計算表を管理します。</p>
+      <a class="btn" href="https://chihikan.github.io/pipe-slope-calculator-pro/">配管勾配計算Proを開く<span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="card rain">
+      <div class="icon" aria-hidden="true">✂️</div>
+      <h2>パイプカット計算</h2>
+      <p class="desc">配管加工時に必要な切断寸法を、現場で簡単に計算します。</p>
+      <a class="btn" href="https://chihikan.github.io/pipe-cut-calc/">パイプカット計算を開く<span class="arrow" aria-hidden="true">→</span></a>
+    </article>
+
+  </section>
+
+  <footer>
+    <div class="name">設備PROシリーズ</div>
+    <div>&copy; Izumi Sangyo</div>
+  </footer>
+
+</main>
+</body>
+</html>
